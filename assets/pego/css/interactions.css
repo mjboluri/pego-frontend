@@ -1,0 +1,486 @@
+/* حرکت کوتاه و متناسب با سایه‌های فانتزی برند. */
+body { font-size: 1rem; }
+
+[hidden] { display: none !important; }
+.product-card, .category-card, .hero-slide__button, .outline-button, .cart-button {
+  transition: transform 180ms ease-out, box-shadow 180ms ease-out, background-color 180ms ease-out;
+}
+@media (hover: hover) and (pointer: fine) {
+  .category-card:hover {
+    transform: translateY(-2px) rotate(-0.35deg);
+    box-shadow: 7px 8px 0 var(--ink);
+  }
+  .hero-slide__button:hover, .outline-button:hover, .cart-button:hover {
+    transform: translateY(-2px);
+  }
+}
+.product-actions { flex-wrap: wrap; }
+.catalog-filter { align-items: end; margin-block-end: 1.5rem; }
+.catalog-filter select { min-block-size: 44px; }
+:where(.menu-button, .cart-button, .icon-button, .mini-add, .outline-button, .hero-carousel__arrow) {
+  min-inline-size: 44px;
+  min-block-size: 44px;
+}
+.sample-art img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
+.sample-art > span { margin: auto; padding: 1rem; }
+.cart-row { display: flex; align-items: center; flex-wrap: wrap; gap: 0.75rem; }
+.cart-row input { inline-size: 5rem; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* برای جزئیات و کارت، اندازهٔ تصویر مستقل از اندازهٔ فایل است. */
+.sample-art { aspect-ratio: 1 / 1; overflow: hidden; background: var(--blue); }
+@media (max-width: 700px) {
+  .catalog-filter {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .catalog-filter select { inline-size: 100%; min-inline-size: 0; }
+}
+
+/* برچسب‌های فیلتر در عرض کم هم خوانا می‌مانند. */
+.catalog-filter :is(label, select) { font-size: 0.875rem; }
+
+/* تیترها شخصیت بصری دارند؛ فرم‌ها و متن‌ها با شبنم خوانا می‌مانند. */
+h1, h2, h3,
+.hero-slide :is(h1, h2),
+.section-title h2,
+.heading-wrap h1,
+.manifesto h2,
+.category-card h3,
+.auth-card h2 {
+  font-family: var(--display-fa);
+  font-weight: 400;
+  letter-spacing: normal;
+}
+.hero-slide :is(h1, h2) { line-height: 1.08; }
+.hero-slide :is(h1, h2) em { font-style: normal; }
+.category-card h3 { line-height: 1.25; }
+
+/* در راست‌چین، قبلی راست و بعدی چپ است. */
+.hero-carousel__arrows { direction: rtl; }
+.hero-carousel__arrows .hero-carousel__arrow {
+  min-inline-size: 44px;
+  min-block-size: 44px;
+}
+.banner-photo,
+.category-photo,
+.manifesto-photo {
+  border: var(--border);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+/* اندازهٔ کلی بنر، کارت‌ها و فاصلهٔ بخش‌ها. */
+.section { padding-block: clamp(26px, 3.6vw, 46px); }
+.section-title { margin-block-end: clamp(13px, 2vw, 22px); }
+.page-heading {
+  min-height: 0;
+  padding-block: clamp(22px, 3.4vw, 36px);
+}
+.manifesto, .cta-band, .site-footer {
+  padding-block: clamp(24px, 3.7vw, 44px);
+}
+.steps, .values-grid, .gallery-grid { gap: clamp(12px, 2vw, 22px); }
+:is(.step, .values-grid > div, .empty-state, .summary-card, .form-panel, .policy-panel, .auth-card) {
+  padding: clamp(14px, 2.4vw, 26px);
+}
+
+.hero-showcase { padding-block: clamp(12px, 2vw, 23px) clamp(24px, 3vw, 36px); }
+.hero-carousel { max-inline-size: 1040px; }
+.hero-carousel .hero-slide {
+  min-height: 0;
+  gap: clamp(12px, 2vw, 22px);
+  padding: clamp(16px, 2.5vw, 30px) clamp(16px, 4vw, 46px) 62px;
+}
+.hero-carousel .hero-slide :is(h1, h2) { font-size: clamp(28px, 4.7vw, 56px); }
+.hero-carousel__controls { inset-block-end: 10px; }
+
+.hero-slide .banner-photo {
+  --photo-tilt: -2.5deg;
+  display: block;
+  position: relative;
+  isolation: isolate;
+  pointer-events: auto;
+  inline-size: min(100%, clamp(170px, 24vw, 270px));
+  min-block-size: 0;
+  block-size: auto;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  margin: 0 auto;
+  border-radius: 15px 21px 16px 12px;
+  rotate: var(--photo-tilt);
+}
+.hero-slide--cream .banner-photo { --photo-tilt: 2deg; }
+.hero-slide--ink .banner-photo { --photo-tilt: -1.5deg; }
+
+/* کادر بنر آرام حرکت می‌کند و هاور مستقل روی خود تصویر است. */
+.hero-slide.is-active .banner-photo { animation: banner-drift 6s ease-in-out infinite; }
+@keyframes banner-drift {
+  0%, 100% { transform: translateY(1px) rotate(-0.5deg); }
+  50% { transform: translateY(-4px) rotate(0.5deg); }
+}
+.banner-photo img, .category-photo, .manifesto-photo, .gallery-photo {
+  display: block;
+  inline-size: 100%;
+  object-fit: cover;
+}
+.banner-photo img { block-size: 100%; }
+
+.category-grid, .product-grid, .related-products .product-grid {
+  gap: clamp(12px, 2vw, 22px);
+}
+.category-grid { max-inline-size: 850px; }
+.product-grid, .related-products .product-grid { max-inline-size: 1040px; }
+.product-grid .product-card { inline-size: min(100%, 225px); }
+.category-grid .category-card {
+  height: auto;
+  min-height: 0;
+  aspect-ratio: auto;
+  gap: 8px;
+  padding: clamp(10px, 1.4vw, 16px);
+  justify-content: start;
+  border-radius: 12px 9px 16px 10px;
+}
+.category-grid .category-card h3 { margin: 2px 0 0; }
+.category-photo,
+.product-card .product-art {
+  aspect-ratio: 1 / 1;
+  inline-size: 100%;
+  block-size: auto;
+  min-height: 0;
+}
+.category-photo { border-radius: 10px 14px 11px 8px; }
+.product-card .product-art { display: block; }
+.manifesto-photo { max-inline-size: 20rem; block-size: auto; }
+.gallery-tile > .gallery-photo { position: absolute; inset: 0; block-size: 100%; }
+
+/* فقط روی دستگاه‌های دارای ماوس، عکس چند پیکسل جابه‌جا می‌شود. */
+#main-content img, .site-header .brand img { transition: transform 200ms ease-out; }
+
+@media (hover: hover) and (pointer: fine) {
+  #main-content img:hover,
+  .site-header .brand img:hover {
+    transform: translateY(-2px) scale(1.018);
+  }
+}
+@media (max-width: 700px) {
+  .hero-carousel .hero-slide { padding-block: 13px 60px; gap: 10px; }
+  .hero-carousel .hero-slide__actions { margin-top: 6px; }
+  .hero-slide .banner-photo { inline-size: min(82%, clamp(112px, 34vw, 162px)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide.is-active .banner-photo { animation: none; }
+  #main-content img:hover, .site-header .brand img:hover { transform: none; }
+}
+
+/* در تبلت هر سه دسته کنار هم می‌مانند تا قاب‌ها درشت نشوند. */
+@media (min-width: 701px) and (max-width: 980px) {
+  .category-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .category-grid .category-card:last-child { grid-column: auto; }
+}
+
+/* قاب‌های عکس در گالری، داستان برند و جزئیات کالا. */
+.gallery-tile,
+.about-grid .story-art {
+  aspect-ratio: 1 / 1;
+  min-height: 0;
+  height: auto;
+  inline-size: 100%;
+}
+/* ارتفاع ردیف از خود قاب مربع می‌آید تا عکس‌ها روی هم نیفتند. */
+.gallery-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: auto;
+  align-items: start;
+  max-inline-size: 1040px;
+}
+.gallery-grid > .gallery-tile { max-inline-size: 330px; grid-row: auto; }
+@media (max-width: 700px) {
+  .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.gallery-label { inset-inline-start: 12px; inset-block-end: 12px; padding: 5px 10px; }
+.about-grid .story-art {
+  max-inline-size: 320px;
+  display: block;
+  padding: 0;
+  overflow: hidden;
+  align-self: center;
+}
+.about-grid .story-art .manifesto-photo {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  max-inline-size: none;
+  height: 100%;
+}
+.story-art .art-footnote { inset-inline: 8px; inset-block-end: 8px; padding: 4px 7px; }
+.sample-art .photo-illustrative {
+  position: absolute;
+  inset-inline-start: 6px;
+  inset-block-end: 6px;
+  padding: 3px 6px;
+  background: var(--cream);
+  color: var(--ink);
+  font-size: .75rem;
+}
+/* جست‌وجوی هدر روی موبایل نیز در دسترس است. */
+.header-search { position: relative; }
+.header-actions .header-search > summary {
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  list-style: none;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+}
+.header-search summary::-webkit-details-marker { display: none; }
+.search-lens {
+  display: block;
+  width: 15px;
+  height: 15px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  position: relative;
+}
+.search-lens::after {
+  content: "";
+  position: absolute;
+  width: 7px;
+  height: 2px;
+  background: currentColor;
+  top: 11px;
+  left: -5px;
+  rotate: -45deg;
+}
+.header-search-form {
+  position: absolute;
+  inset-inline-end: 0;
+  inset-block-start: calc(100% + 8px);
+  z-index: 10;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  width: min(310px, calc(100vw - 24px));
+  padding: 12px;
+  background: var(--cream);
+  border: var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+.header-search-form label { grid-column: 1 / -1; }
+.header-search-form input {
+  min-width: 0;
+  min-height: 44px;
+  padding-inline: 8px;
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background: var(--paper);
+}
+@media (max-width: 700px) {
+  .header-search { position: static; }
+  .header-search-form { inset-inline: 12px; inset-block-start: calc(100% + 5px); margin-inline: auto; }
+}
+
+/* عکس، نام، قیمت و دکمه‌ها داخل یک کارت پیوسته می‌مانند. */
+.product-grid .product-card {
+  padding: 8px;
+  gap: 8px;
+  background: var(--cream);
+  border: var(--border);
+  border-radius: 14px 10px 16px 11px;
+  box-shadow: 4px 4px 0 var(--ink);
+  animation: none;
+  transition: translate 180ms ease-out, box-shadow 180ms ease-out, background-color 180ms ease-out;
+}
+.product-grid .product-card .product-art {
+  border: 1px solid var(--ink);
+  border-radius: 8px;
+  box-shadow: none;
+  transform: none;
+}
+#main-content .product-card img:hover { transform: none; }
+@media (hover: hover) and (pointer: fine) {
+  html:not([data-restored-navigation]) .product-grid .product-card:hover {
+    translate: 0 -3px;
+    background: var(--red-tint);
+    box-shadow: 4px 4px 0 var(--red), 6px 6px 0 var(--ink);
+  }
+}
+.about-grid .story-art {
+  box-shadow: 7px 7px 0 2px var(--red), 9px 9px 0 2px var(--ink);
+}
+
+/* محوشدن فقط شفافیت را تغییر می‌دهد و اندازه و موقعیت سکشن ثابت می‌ماند. */
+@media (prefers-reduced-motion: no-preference) {
+  .section-focus-ready > section[data-section-focus] {
+    transition: opacity 280ms ease-out;
+  }
+  .section-focus-ready > section[data-section-focus].is-outside-view {
+    opacity: .6;
+  }
+  .section-focus-ready > section[data-section-focus].is-outside-view:focus-within {
+    opacity: 1;
+    transition-duration: 0s;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-restored-navigation]) .product-grid .product-card:hover { translate: none; }
+}
+
+/* لوگوتایپ مستقل از آیکون برند است و قاب و سایهٔ آیکون را نمی‌گیرد. */
+.site-header .brand .brand-wordmark {
+  inline-size: clamp(54px, 6vw, 78px);
+  block-size: auto;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  object-fit: contain;
+}
+
+/* عرض مسیر دقیقاً دو برابر یک گروه است؛ حلقه از وسط متن نمی‌پرد. */
+.ticker { direction: ltr; }
+.ticker .ticker-track {
+  display: flex;
+  flex: 0 0 auto;
+  inline-size: max-content;
+  gap: 0;
+  animation: ticker-loop 56s linear infinite;
+}
+.ticker-group { display: flex; flex: 0 0 auto; min-inline-size: 100vw; justify-content: space-around; }
+.ticker-group > span { padding-inline-end: 1.1em; }
+@keyframes ticker-loop {
+  to { transform: translateX(-50%); }
+}
+.ticker:hover .ticker-track { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .ticker .ticker-track { animation: none; }
+}
+
+/* تیتر قابل خواندن برای صفحه‌خوان، خارج از چیدمان دیداری. */
+.visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* فلش‌ها روی کادر بنر واضح‌اند و در هر اندازه پشت عکس نمی‌افتند. */
+.hero-carousel .hero-carousel__controls { z-index: 5; }
+.hero-carousel__arrows .hero-carousel__arrow {
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  background: var(--cream);
+  text-decoration: none;
+  font-size: 1.2rem;
+}
+
+/* dialog در لایهٔ بالای مرورگر باز می‌شود و Escape به‌صورت بومی آن را می‌بندد. */
+.cart-popup {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  inline-size: max-content;
+  max-inline-size: min(360px, calc(100vw - 32px));
+  padding: 16px 20px;
+  text-align: center;
+  border: var(--border);
+  border-radius: 14px 10px 16px 11px;
+  background: var(--cream);
+  color: var(--ink);
+  box-shadow: 5px 5px 0 var(--red), 8px 8px 0 var(--ink);
+}
+.cart-popup:not([open]) { display: none; }
+.cart-popup[open] { display: grid; justify-items: center; gap: 12px; }
+.cart-popup::backdrop { background: rgb(45 41 39 / 35%); }
+.cart-popup p { margin: 0; font-weight: 700; }
+.shop-feedback { margin-block: 0 10px; }
+.shop-feedback:empty { margin: 0; }
+
+/* کارت در موبایل هم عنوان خوانا و دو کنترل ۴۴ پیکسلی دارد. */
+.product-card__link { display: grid; gap: 8px; color: var(--ink); }
+.product-grid .product-card h3 {
+  font-size: clamp(14px, 1.15vw, 17px);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.product-grid .product-card__price { font-size: 13px; }
+.card-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block-start: auto;
+}
+.card-actions > form { flex: 0 0 44px; margin: 0; }
+.card-action {
+  display: grid;
+  place-items: center;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  padding: 0;
+  border: 2px solid var(--ink);
+  border-radius: 9px 7px 10px 8px;
+  box-shadow: 3px 3px 0 var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+}
+.card-action svg { display: block; inline-size: 22px; block-size: 22px; }
+.card-action--cart { background: var(--red); }
+.card-action--favorite[aria-pressed="true"] { background: var(--red-soft); }
+.card-action--favorite[aria-pressed="true"] svg { fill: currentColor; }
+.card-action:active { box-shadow: 1px 1px 0 var(--ink); }
+
+/* فیلترها و محصولات به یک عرض مشترک تکیه می‌کنند. */
+.shop-heading { padding-block: clamp(14px, 2.4vw, 30px); }
+.shop-heading h1 { margin: 0; }
+.shop-section { max-inline-size: 860px; padding-block-start: clamp(15px, 2.5vw, 28px); }
+.shop-section .catalog-filter {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+  gap: 10px;
+  margin-block-end: 14px;
+}
+.shop-section .sort-label { display: grid; grid-template-columns: minmax(0, 1fr); gap: 5px; }
+.shop-section .sort-label select { width: 100%; min-width: 0; }
+.shop-section .product-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 22px);
+}
+.shop-section .product-card { inline-size: 100%; }
+@media (max-width: 700px) {
+  .shop-section .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .shop-section .sort-label select { padding-inline: 5px; }
+}
+@media (max-width: 374px) {
+  .shop-section .catalog-filter { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ترتیب DOM برای موبایل خلاصه را جلوتر می‌خواند؛ دسکتاپ دو ستون دارد. */
+.checkout-delivery { grid-template-areas: "delivery summary"; }
+.checkout-delivery > .summary-card { grid-area: summary; }
+.checkout-delivery .summary-card h2 { margin-block: 0 8px; }
+.checkout-delivery .summary-card ul { margin-block: 0 8px; padding-inline-start: 20px; }
+.checkout-delivery .summary-line { padding-block: 8px; }
+.checkout-delivery > form { grid-area: delivery; }
+.checkout-delivery .form-grid input,
+.checkout-delivery .form-grid textarea { font-size: 1rem; }
+.checkout-edit { margin-block-start: 10px; }
+@media (max-width: 700px) {
+  .checkout-delivery { grid-template-areas: "summary" "delivery"; }
+}
+
+.hero-slide :is(h1, h2) { line-height: 1.28; }
+.steps .step h3 { margin-block-start: 0; }

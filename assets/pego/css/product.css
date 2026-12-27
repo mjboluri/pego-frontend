@@ -1,0 +1,103 @@
+/* چیدمان صفحهٔ محصول و کنترل‌های وابسته به همین صفحه. */
+.product-page { padding-block: clamp(18px, 3vw, 42px); }
+.product-breadcrumb,
+.product-jump-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.product-breadcrumb { margin-block-end: 18px; color: var(--muted); font-size: .9rem; }
+.product-breadcrumb a, .purchase-panel > a { color: var(--ink); text-decoration: underline; }
+.product-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  grid-template-areas: "gallery heading" "gallery purchase";
+  grid-template-rows: auto 1fr;
+  column-gap: clamp(16px, 4vw, 42px);
+  row-gap: 16px;
+  align-items: start;
+}
+.product-heading { grid-area: heading; }
+.product-heading h1 {
+  margin-block: 0 8px;
+  font-size: clamp(24px, 4vw, 42px);
+  line-height: 1.35;
+}
+.product-page .product-detail-photo { grid-area: gallery; inline-size: 100%; max-inline-size: 460px; margin: 0; }
+.product-detail-photo figcaption { margin-block-start: 10px; font-size: .875rem; }
+.product-detail-photo .sample-art { min-height: 0; height: auto; aspect-ratio: 1; }
+.product-main-image {
+  aspect-ratio: 1;
+  background: var(--cream);
+  border: var(--border);
+  border-radius: 14px 10px 15px 11px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.product-main-image a,
+.product-main-image img,
+.product-thumbnail img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
+.product-thumbnails { display: flex; flex-wrap: wrap; gap: 10px; margin-block-start: 12px; }
+.product-thumbnail {
+  display: block;
+  inline-size: 58px;
+  aspect-ratio: 1;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.product-thumbnail[aria-current] { outline: 2px solid var(--red-dark); outline-offset: 2px; }
+
+.product-panel {
+  padding: clamp(16px, 3vw, 28px);
+  border: var(--border);
+  border-radius: 14px 10px 15px 11px;
+  background: var(--cream);
+  box-shadow: var(--shadow);
+  scroll-margin-block-start: 12px;
+}
+.product-panel h2 { margin-block: 0 10px; }
+.product-panel p { margin-block: 8px; }
+.purchase-panel { grid-area: purchase; display: grid; gap: 12px; }
+.purchase-panel > p { margin: 0; }
+.purchase-status { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.purchase-status span { padding: 4px 9px; border-radius: 8px; background: var(--red-soft); }
+.purchase-cart { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.purchase-cart input { width: 4rem; }
+.purchase-cart button { font-size: 0.875rem; }
+.purchase-note { color: var(--muted); font-size: .875rem; }
+.product-page .product-jump-links { margin-block: 22px 14px; }
+.product-page > .product-panel + .product-panel { margin-block-start: 16px; }
+.product-specifications { display: grid; grid-template-columns: minmax(85px, 1fr) minmax(0, 2fr); gap: 6px 14px; }
+.product-specifications dt { font-weight: 700; }
+.product-specifications dd { margin: 0; }
+.product-specifications :is(dt, dd) { padding-block: 5px; border-block-end: 1px solid var(--line); }
+.product-review { padding-block: 8px; border-block-start: 1px solid var(--line); }
+.product-review h3 { margin-block: 0; }
+.review-form { margin-block-start: 18px; }
+.review-form fieldset {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  min-inline-size: 0;
+  padding: 12px;
+  border: 1px solid var(--ink);
+  border-radius: 9px;
+}
+.review-form legend { padding-inline: 5px; }
+.product-page :is(input, textarea, select) {
+  min-height: 44px;
+  padding: 5px 8px;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+}
+.review-form textarea { resize: vertical; }
+.review-form button { justify-self: start; }
+.product-page :is(button, input, select, textarea):disabled { cursor: not-allowed; opacity: .65; }
+@media (max-width: 700px) {
+  .product-overview {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "heading" "gallery" "purchase";
+    grid-template-rows: auto;
+  }
+  .product-page .product-detail-photo { max-inline-size: 350px; }
+}

@@ -1,0 +1,524 @@
+/*
+ * pego — framed home carousel
+ *
+ * This file owns the home page hero exclusively. It deliberately leaves the
+ * storefront layout, the approved Balanced proportions and the admin untouched.
+ */
+
+.hero-showcase {
+  padding: clamp(20px, 3.4vw, 39px) clamp(17px, 4vw, 52px) 45px;
+  background-color: var(--paper);
+  background-image: radial-gradient(rgba(255, 99, 108, .13) 1.6px, transparent 1.7px);
+  background-size: 31px 31px;
+}
+
+.hero-carousel {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 1210px);
+  margin-inline: auto;
+  border: 4px solid var(--ink);
+  border-radius: 34px;
+  background: var(--red);
+  box-shadow: 9px 11px 0 var(--yellow), 12px 14px 0 var(--ink);
+}
+
+.hero-carousel__viewport {
+  position: relative;
+  overflow: hidden;
+  border-radius: 29px;
+}
+
+.hero-slide {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr .95fr;
+  direction: rtl;
+  align-items: center;
+  gap: clamp(12px, 2vw, 28px);
+  min-height: 445px;
+  padding: 39px clamp(32px, 5vw, 66px) 85px;
+  overflow: hidden;
+}
+
+/* Hidden remains authoritative despite the grid display above. */
+.hero-slide[hidden] {
+  display: none;
+}
+
+.hero-slide::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: .20;
+  background-image: radial-gradient(currentColor 1px, transparent 1.5px);
+  background-size: 23px 23px;
+  pointer-events: none;
+}
+
+.hero-slide.is-active {
+  animation: pego-slide-enter 380ms cubic-bezier(.2, .7, .25, 1) both;
+}
+
+.hero-slide--coral {
+  background: var(--red);
+  color: var(--ink);
+}
+
+.hero-slide--coral h1 em,
+.hero-slide--coral h2 em {
+  color: var(--ink);
+  text-shadow: 2px 3px 0 var(--yellow);
+}
+
+.hero-slide--cream {
+  background: #f4e8d0;
+  color: var(--ink);
+}
+
+.hero-slide--ink {
+  background: #2a354c;
+  color: var(--cream);
+}
+
+.hero-slide__content {
+  position: relative;
+  z-index: 2;
+  min-width: 0;
+}
+
+.hero-slide h1,
+.hero-slide h2 {
+  margin: 0 0 12px;
+  font-size: clamp(42px, 4.6vw, 67px);
+  font-weight: 700;
+  line-height: 1.32;
+  letter-spacing: -1.8px;
+}
+
+.hero-slide h1 em,
+.hero-slide h2 em {
+  font-style: normal;
+  color: var(--cream);
+  text-shadow: 3px 3px 0 var(--ink);
+}
+
+.hero-slide--cream h2 em {
+  color: var(--red-text);
+  text-shadow: 2px 3px 0 var(--ink);
+}
+
+.hero-slide--ink h2 em {
+  color: var(--yellow);
+  text-shadow: 3px 3px 0 #141b2c;
+}
+
+.hero-slide__content > p {
+  max-width: 470px;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 2.2;
+}
+
+.hero-slide__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 23px;
+}
+
+.hero-slide__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 27px;
+  min-height: 45px;
+  padding: 9px 18px;
+  border: 3px solid var(--ink);
+  border-radius: 13px 9px 12px 10px;
+  box-shadow: 4px 5px 0 var(--ink);
+  background: var(--cream);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 12px;
+  transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+
+.hero-slide__button:hover {
+  transform: translateY(-3px);
+  box-shadow: 5px 8px 0 var(--ink);
+  background: var(--yellow);
+}
+
+.hero-slide__button:active {
+  transform: translateY(1px);
+  box-shadow: 2px 3px 0 var(--ink);
+}
+
+/* The artwork is illustrative, not a claim about the CNC geometry. */
+.hero-slide__art {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  min-height: 304px;
+  height: 100%;
+  pointer-events: none;
+}
+
+.hero-carousel__controls {
+  position: absolute;
+  right: clamp(32px, 5vw, 66px);
+  bottom: 23px;
+  left: clamp(32px, 5vw, 66px);
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.hero-carousel__arrows,
+.hero-carousel__pagination {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.hero-carousel__arrow {
+  display: grid;
+  place-items: center;
+  width: 37px;
+  height: 37px;
+  padding: 0;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--cream);
+  color: var(--ink);
+  box-shadow: 2px 3px 0 var(--ink);
+  font-size: 18px;
+  font-weight: 700;
+  transition: transform 150ms ease, background 150ms ease;
+}
+
+.hero-carousel__arrow:hover {
+  transform: translateY(-2px);
+  background: var(--yellow);
+}
+
+.hero-carousel__pagination {
+  margin-inline-start: 8px;
+}
+
+.hero-carousel__dot {
+  width: 9px;
+  height: 9px;
+  min-width: 9px;
+  padding: 0;
+  border: 0;
+  border-radius: 99px;
+  background: rgba(36, 36, 36, .42);
+  transition: width 190ms ease, background 190ms ease;
+}
+
+.hero-carousel__dot.is-active {
+  width: 28px;
+  background: var(--yellow);
+  outline: 1.5px solid var(--ink);
+}
+
+.hero-slide--ink ~ .hero-carousel__controls .hero-carousel__dot {
+  background: var(--cream);
+}
+
+.hero-carousel:has(.hero-slide--ink.is-active) .hero-carousel__dot:not(.is-active) {
+  background: rgba(255, 245, 223, .55);
+}
+
+/* Keyboard focus remains visible above the illustration and pattern. */
+.hero-carousel :is(a, button):focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+}
+
+@keyframes pego-slide-enter {
+  from { opacity: .30; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pego-art-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -7px; }
+}
+
+@media (max-width: 900px) {
+  .hero-slide {
+    grid-template-columns: 1.1fr .9fr;
+    min-height: 405px;
+    padding: 28px 31px 73px;
+  }
+
+  .hero-slide h1,
+  .hero-slide h2 {
+    font-size: clamp(35px, 5vw, 54px);
+  }
+
+  .hero-slide__art {
+    min-height: 255px;
+  }
+
+  .hero-carousel__controls {
+    right: 31px;
+    left: 31px;
+    bottom: 18px;
+  }
+}
+
+@media (max-width: 680px) {
+  .hero-showcase {
+    padding: 19px 19px 35px 14px;
+    background-size: 26px 26px;
+  }
+
+  .hero-carousel {
+    border-width: 3px;
+    border-radius: 25px;
+    box-shadow: 6px 7px 0 var(--yellow), 8px 9px 0 var(--ink);
+  }
+
+  .hero-carousel__viewport {
+    border-radius: 21px;
+  }
+
+  .hero-slide {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 7px;
+    min-height: 0;
+    padding: 26px 22px 75px;
+  }
+
+  .hero-slide h1,
+  .hero-slide h2 {
+    font-size: clamp(36px, 8.8vw, 51px);
+    letter-spacing: -.8px;
+    line-height: 1.31;
+    margin-bottom: 10px;
+  }
+
+  .hero-slide__content > p {
+    max-width: 500px;
+    font-size: 12px;
+    line-height: 1.95;
+  }
+
+  .hero-slide__actions {
+    margin-top: 16px;
+    gap: 17px;
+  }
+
+  .hero-slide__button {
+    min-height: 42px;
+    gap: 20px;
+    padding: 7px 13px;
+    font-size: 11px;
+  }
+
+  .hero-slide__art {
+    height: 214px;
+    min-height: 214px;
+    max-width: 380px;
+    width: 100%;
+    margin-inline: auto;
+  }
+
+  .hero-carousel__controls {
+    right: 22px;
+    left: 22px;
+    bottom: 18px;
+  }
+
+  .hero-carousel__arrow {
+    width: 33px;
+    height: 33px;
+  }
+
+}
+
+@media (max-width: 380px) {
+  .hero-showcase {
+    padding-inline: 12px 15px;
+  }
+
+  .hero-slide {
+    padding-inline: 16px;
+  }
+
+  .hero-slide h1,
+  .hero-slide h2 {
+    font-size: 34px;
+  }
+
+  .hero-slide__art {
+    height: 188px;
+    min-height: 188px;
+  }
+
+  .hero-carousel__controls {
+    right: 16px;
+    left: 16px;
+    gap: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide.is-active {
+    animation: none;
+  }
+
+  .hero-carousel__dot,
+.hero-carousel__arrow,
+.hero-slide__button {
+    transition: none;
+  }
+}
+
+/* --- Compact framed slider refinement --- */
+.hero-showcase {
+  padding: clamp(16px, 2.5vw, 28px) clamp(14px, 3vw, 34px) 34px;
+}
+
+.hero-carousel {
+  width: min(100%, 1088px);
+  border-width: 4px;
+  border-radius: 30px;
+  box-shadow: 7px 9px 0 var(--yellow), 10px 12px 0 var(--ink);
+}
+
+.hero-carousel__viewport {
+  border-radius: 25px;
+}
+
+.hero-slide {
+  grid-template-columns: 1fr .9fr;
+  gap: clamp(12px, 1.6vw, 22px);
+  min-height: 398px;
+  padding: 28px clamp(24px, 4vw, 50px) 72px;
+}
+
+.hero-slide h1,
+.hero-slide h2 {
+  margin-bottom: 10px;
+  font-size: clamp(42px, 4.6vw, 66px);
+}
+
+.hero-slide__content > p {
+  max-width: 430px;
+  font-size: 13px;
+  line-height: 2.05;
+}
+
+.hero-slide__actions {
+  margin-top: 18px;
+  gap: 15px;
+}
+
+.hero-slide__button {
+  min-height: 42px;
+  gap: 20px;
+  padding: 8px 16px;
+  box-shadow: 3px 4px 0 var(--ink);
+}
+
+.hero-slide__art {
+  min-height: 264px;
+}
+
+.hero-carousel__controls {
+  right: clamp(24px, 4vw, 50px);
+  bottom: 19px;
+  left: clamp(24px, 4vw, 50px);
+  gap: 12px;
+}
+
+.hero-carousel__arrow {
+  width: 34px;
+  height: 34px;
+  font-size: 16px;
+}
+
+@media (max-width: 900px) {
+  .hero-showcase {
+    padding-bottom: 28px;
+  }
+
+  .hero-carousel {
+    width: min(100%, 980px);
+  }
+
+  .hero-slide {
+    min-height: 365px;
+    padding: 24px 26px 66px;
+  }
+
+  .hero-slide__art {
+    min-height: 235px;
+  }
+
+}
+
+@media (max-width: 680px) {
+  .hero-showcase {
+    padding: 16px 12px 28px;
+  }
+
+  .hero-carousel {
+    width: min(100%, 100%);
+    border-radius: 24px;
+    box-shadow: 5px 6px 0 var(--yellow), 7px 8px 0 var(--ink);
+  }
+
+  .hero-carousel__viewport {
+    border-radius: 20px;
+  }
+
+  .hero-slide {
+    padding: 22px 18px 68px;
+  }
+
+  .hero-slide h1,
+  .hero-slide h2 {
+    font-size: clamp(35px, 8.6vw, 50px);
+  }
+
+  .hero-slide__content > p {
+    line-height: 1.95;
+  }
+
+  .hero-slide__art {
+    height: 194px;
+    min-height: 194px;
+    max-width: 340px;
+  }
+
+  .hero-carousel__controls {
+    right: 18px;
+    left: 18px;
+  }
+}
+
+@media (max-width: 380px) {
+  .hero-showcase {
+    padding-inline: 10px;
+  }
+
+  .hero-slide {
+    padding-inline: 14px;
+  }
+
+  .hero-slide__art {
+    height: 180px;
+    min-height: 180px;
+  }
+}

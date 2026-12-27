@@ -1,0 +1,351 @@
+
+<!doctype html>
+<html dir="rtl" lang="fa">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FF636C">
+  <meta name="description" content="پگو، فروشگاه اکسسوری دکوری، شخصی و وسایل کاربردی روزمره">
+  <title>حساب کاربری | پگو</title>
+  <link rel="icon" href="assets/pego/images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/pego/css/fonts.css">
+  <link rel="stylesheet" href="assets/pego/css/tokens.css">
+  <link rel="stylesheet" href="assets/pego/css/store.css">
+  <link rel="stylesheet" href="assets/pego/css/proportions.css">
+  <link rel="stylesheet" href="assets/pego/css/hero-slider.css">
+  <link rel="stylesheet" href="assets/pego/css/refinement.css">
+  <link rel="stylesheet" href="assets/pego/css/mobile-experience.css">
+  <link rel="stylesheet" href="assets/pego/css/auth.css">
+  <link rel="stylesheet" href="assets/pego/css/interactions.css?v=card-controls-2">
+  <script type="module" src="assets/pego/js/app.js"></script>
+  <script type="module" src="assets/pego/js/account.js"></script>
+</head>
+<body data-page="account.html" data-static-preview="true">
+  
+<div class="top-strip">
+  <span>
+    ✦
+  </span>
+  فضای تو، سبک تو — pego
+  <span>
+    ✦
+  </span>
+</div>
+<header class="site-header">
+  <a aria-label="پگو (pego) — صفحه اصلی" class="brand" href="index.html">
+    
+    <img class="brand-mark" alt="" width="48" height="48" src="assets/pego/images/logo.svg">
+    <img class="brand-wordmark" alt="" width="140" height="49" src="assets/pego/images/wordmark.svg">
+  </a>
+  <nav aria-label="منوی اصلی" class="desktop-nav">
+    
+    <a class="nav-link"  href="index.html">
+      خانه
+    </a>
+    <a class="nav-link"  href="shop.html">
+      فروشگاه
+    </a>
+    <a class="nav-link"  href="categories.html">
+      دسته‌بندی
+    </a>
+    <a class="nav-link"  href="gallery.html">
+      گالری
+    </a>
+    <a class="nav-link"  href="about.html">
+      درباره ما
+    </a>
+    <a class="nav-link"  href="faq.html">
+      راهنما
+    </a>
+    <a class="nav-link"  href="contact.html">
+      تماس
+    </a>
+  </nav>
+  <div class="header-actions">
+    <details class="header-search">
+      <summary class="icon-button" aria-label="جست‌وجوی محصولات">
+        <span class="search-lens" aria-hidden="true"></span>
+      </summary>
+      <form class="header-search-form" role="search" action="shop.html" method="get">
+        <label for="header-search-query">جست‌وجوی محصولات</label>
+        <input id="header-search-query" name="q" type="search" value="" maxlength="120" placeholder="اسم یا مشخصات محصول…" required>
+        <button class="outline-button" type="submit">جست‌وجو</button>
+      </form>
+    </details>
+    <a aria-label="علاقه‌مندی‌ها" class="icon-button" href="favorites.html">
+      ♡
+      <span class="small-count" data-favorites-count="">
+        0
+      </span>
+    </a>
+    <a aria-label="ورود و حساب کاربری" class="icon-button" href="account.html">
+      ♙
+    </a>
+    <a class="cart-button" href="cart.html">
+      سبد خرید
+      <span data-cart-count="">
+        0
+      </span>
+    </a>
+    <button aria-expanded="false" aria-label="باز کردن منو" class="menu-button" data-menu-button aria-controls="mobileNav" type="button">
+      ☰
+    </button>
+  </div>
+</header>
+<nav aria-label="منوی موبایل" class="mobile-nav" id="mobileNav">
+  
+    <a class="nav-link"  href="index.html">
+      خانه
+    </a>
+    <a class="nav-link"  href="shop.html">
+      فروشگاه
+    </a>
+    <a class="nav-link"  href="categories.html">
+      دسته‌بندی
+    </a>
+    <a class="nav-link"  href="gallery.html">
+      گالری
+    </a>
+    <a class="nav-link"  href="about.html">
+      درباره ما
+    </a>
+    <a class="nav-link"  href="faq.html">
+      راهنما
+    </a>
+    <a class="nav-link"  href="contact.html">
+      تماس
+    </a>
+  <a href="favorites.html">
+    علاقه‌مندی‌ها
+  </a>
+  <a href="account.html">
+    ورود / ثبت‌نام
+  </a>
+</nav>
+  
+  
+<main class="login-layout" id="main-content">
+  <section aria-label="معرفی pego" class="art-side">
+    <span class="art-eyebrow">
+      YOUR SPACE, YOUR RULES
+      <span>
+        ✳
+      </span>
+    </span>
+    <h1>
+      یه فضای مرتب،
+      <br/>
+      <em>
+        یه حال خوب!
+      </em>
+    </h1>
+    <p>
+      همه‌چیز از همین‌جا شروع می‌شه. به جمع آدم‌هایی بیا که دوست دارن فضای خودشون رو، به سبک خودشون بچینن.
+    </p>
+    <div aria-hidden="true" class="drawing">
+      <div class="doodle-star star-one">
+        ✳
+      </div>
+      <div class="doodle-star star-two">
+        ✦
+      </div>
+      <div class="draw-board">
+        <div class="board-holes"></div>
+        <div class="board-shelf shelf-top"></div>
+        <div class="board-shelf shelf-bottom"></div>
+        <div class="draw-note">
+          MAKE
+          <br/>
+          IT
+          <br/>
+          YOURS!
+        </div>
+        <div class="draw-cup"></div>
+        <div class="draw-hook"></div>
+      </div>
+      <div class="draw-sticker">
+        100%
+        <br/>
+        YOU!
+      </div>
+      <span class="draw-caption">
+        * تصویر مفهومی، نه محصول واقعی
+      </span>
+    </div>
+    <div class="art-bottom">
+      <span>
+        ✷
+      </span>
+      نظم با شخصیت
+      <span>
+        ✷
+      </span>
+    </div>
+  </section>
+  <section aria-labelledby="formTitle" class="form-side">
+    <div class="auth-card">
+      <div class="pill">
+        ✦ HELLO AGAIN!
+      </div>
+      <h2 id="formTitle">
+        خوش اومدی
+        <span>
+          رفیق!
+        </span>
+      </h2>
+      <p class="intro" id="formDescription">
+        وارد حسابت شو تا ماجراجویی pego رو ادامه بدیم.
+      </p>
+      <div aria-label="نوع حساب" class="tabs" role="tablist">
+        <button aria-controls="loginForm" aria-selected="true" class="tab active" id="loginTab" role="tab" type="button">
+          ورود به حساب
+        </button>
+        <button aria-controls="loginForm" aria-selected="false" class="tab" id="registerTab" role="tab" type="button">
+          ثبت‌نام
+        </button>
+      </div>
+      <form id="loginForm" method="post">
+        
+        
+
+
+
+        <input type="hidden" name="mode" value="login" id="authMode"/>
+        <div class="field hidden" id="nameField">
+          <label for="fullName">
+            نام و نام خانوادگی
+          </label>
+          <input value="" autocomplete="name" id="fullName" name="fullName" placeholder="مثلاً: علی رضایی" type="text"/>
+          <small class="error" id="nameError"></small>
+        </div>
+        <div class="field">
+          <label for="email">
+            ایمیل
+          </label>
+          <div class="input-wrap">
+            <input value="" autocomplete="email" dir="ltr" id="email" inputmode="email" name="email" placeholder="you@example.com" required="" type="email"/>
+            <span aria-hidden="true" class="input-icon">
+              ✉
+            </span>
+          </div>
+          <small class="error" id="emailError"></small>
+        </div>
+        <div class="field">
+          <div class="label-row">
+            <label for="password">
+              رمز عبور
+            </label>
+            
+          </div>
+        <div class="input-wrap">
+          <input autocomplete="current-password" dir="ltr" id="password" minlength="8" name="password" placeholder="حداقل ۸ کاراکتر" required="" type="password"/>
+          <button aria-label="نمایش رمز عبور" aria-pressed="false" class="eye-btn" id="togglePassword" type="button">
+            نمایش
+          </button>
+        </div>
+        <small class="error" id="passwordError"></small>
+      </div>
+      <div class="options">
+        <label class="remember">
+          <input id="rememberMe" name="remember_me" type="checkbox"/>
+          <span>
+            ایمیلم رو یادآوری کن
+          </span>
+        </label>
+        <span class="secure-note">
+          ثبت‌نام و ورود در حال حاضر در دسترس نیست.
+        </span>
+      </div>
+      <button class="submit-btn" id="submitBtn" type="submit">
+        ورود به حساب
+        <span aria-hidden="true">
+          ←
+        </span>
+      </button>
+    </form>
+    <div class="auth-footer">
+      <span>
+        حساب نداری؟
+      </span>
+      <button class="switch-auth" id="switchAuth" type="button">
+        همین حالا ثبت‌نام کن ↗
+      </button>
+    </div>
+  </div>
+</section>
+</main>
+
+  <dialog class="cart-popup" data-cart-popup aria-label="پیام سبد خرید" aria-describedby="cart-popup-message">
+    <p id="cart-popup-message" data-cart-popup-message></p>
+    <form method="dialog">
+      <button class="outline-button" type="submit" autofocus>بستن</button>
+    </form>
+  </dialog>
+  <footer class="site-footer">
+  <div class="footer-grid">
+    <div>
+      <a class="footer-brand" href="index.html">
+        pego
+        <span>
+          ✳
+        </span>
+      </a>
+      <p>
+        جایی برای نظم دادن به وسایل، ایده‌ها و فضای شخصی تو.
+      </p>
+      <small>اکسسوری دکوری، شخصی و وسایل کاربردی</small>
+    </div>
+    <div>
+      <h3>
+        فروشگاه
+      </h3>
+      <a href="shop.html">
+        همه محصولات
+      </a>
+      <a href="categories.html">
+        دسته‌بندی‌ها
+      </a>
+      <a href="favorites.html">
+        علاقه‌مندی‌ها
+      </a>
+      <a href="cart.html">
+        سبد خرید
+      </a>
+    </div>
+    <div>
+      <h3>
+        pego
+      </h3>
+      <a href="about.html">
+        داستان برند
+      </a>
+      <a href="gallery.html">
+        ایده‌ها و چیدمان‌ها
+      </a>
+      <a href="faq.html">
+        سوالات متداول
+      </a>
+      <a href="contact.html">
+        تماس با ما
+      </a>
+      <a href="shipping.html">راهنمای ارسال</a><a href="returns.html">شرایط مرجوعی</a><a href="privacy.html">حریم خصوصی</a><a href="terms.html">قوانین فروشگاه</a></div>
+      <div class="footer-statement">
+        MAKE
+        <br/>
+        YOUR
+        <br/>
+        SPACE.
+        <span>
+          ↗
+        </span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>
+        تمامی حقوق این وبسایت متعلق به تیم پگو میباشد
+      </span>
+
+    </div>
+  </footer>
+</body>
+</html>
